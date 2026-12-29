@@ -91,6 +91,8 @@ main {
 
     padding-bottom: clamp(1rem, 3vh, 3rem);
 
+    position: relative;
+
     h1 {
       font-size: clamp(1.7rem, 3vw, 3.2rem);
       font-weight: 800;
@@ -107,6 +109,34 @@ main {
       margin-left: 1rem;
       width: 8vw;
       filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.463));
+    }
+
+    .fullscreen-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      position: absolute;
+      top: 0;
+      right: 0;
+
+      -webkit-tap-highlight-color: transparent;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #e8c99b;
+        outline-offset: 3px;
+      }
     }
   }
 
@@ -176,6 +206,7 @@ main {
   .key {
     flex: 1;
     min-width: 0;
+    -webkit-tap-highlight-color: transparent;
 
     display: flex;
     justify-content: center;
@@ -222,6 +253,7 @@ main {
   .sharpKey {
     position: absolute;
     top: 0;
+    -webkit-tap-highlight-color: transparent;
 
     height: 60%;
     width: calc(100% / 11);

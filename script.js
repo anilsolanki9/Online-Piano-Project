@@ -132,3 +132,28 @@ document.addEventListener("pointercancel", stopPlaying);
 document.addEventListener("contextmenu", (e) => {
   e.preventDefault();
 });
+
+//-------------------------------------------------
+// FullScren FUnctionality
+const fullscreenBtn = document.querySelector("#fullscreenBtn");
+const fullscreenIcon = fullscreenBtn.querySelector("i");
+
+fullscreenBtn.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen error:", error);
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  const isFullscreen = Boolean(document.fullscreenElement);
+
+  fullscreenIcon.className = isFullscreen ? "ri-fullscreen-exit-line" : "ri-fullscreen-line";
+
+  fullscreenBtn.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+});
