@@ -1,55 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Online Piano</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Online Piano | Play Piano Online for Free</title>
+    <meta
+      name="description"
+      content="Play piano online for free using your computer keyboard, mouse, or touchscreen. Enjoy an interactive virtual piano with realistic sounds and responsive controls."
+    />
+    <meta name="author" content="Anil Solanki" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#2c2a34" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://anilsolanki9.github.io/Online-Piano-Project/" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png?v=2" />
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Online Piano" />
+    <meta property="og:title" content="Online Piano | Play Piano Online for Free" />
+    <meta property="og:description" content="Enjoy playing an interactive virtual piano using your keyboard, mouse, or touchscreen." />
+    <meta property="og:url" content="https://anilsolanki9.github.io/Online-Piano-Project/" />
+    <meta property="og:image" content="https://anilsolanki9.github.io/Online-Piano-Project/assets/images/output.png" />
+    <meta property="og:image:alt" content="Online Piano virtual keyboard interface" />
+    <meta property="og:locale" content="en_US" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Online Piano | Play Piano Online" />
+    <meta name="twitter:description" content="Play piano online for free using your keyboard, mouse, or touchscreen." />
+    <meta name="twitter:image" content="https://anilsolanki9.github.io/Online-Piano-Project/assets/images/output.png" />
+    <meta name="twitter:image:alt" content="Online Piano virtual keyboard interface" />
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Online Piano",
+        "url": "https://anilsolanki9.github.io/Online-Piano-Project/",
+        "description": "A free interactive virtual piano that lets users play musical notes using their keyboard, mouse, or touchscreen.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
+        "image": "https://anilsolanki9.github.io/Online-Piano-Project/assets/images/output.png",
+        "author": {
+          "@type": "Person",
+          "name": "Anil Solanki",
+          "url": "https://github.com/anilsolanki9"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+    <!-- JavaScript -->
+    <script src="./script.js" defer></script>
   </head>
+
   <body>
     <main>
-      <h1>Online Piano 🎹</h1>
-      <div class="container">
-        <div class="key key-1">Q</div>
-        <div class="key key-2">W</div>
-        <div class="key key-3">E</div>
-        <div class="key key-4">R</div>
-        <div class="key key-5">T</div>
-        <div class="key key-6">Y</div>
-        <div class="key key-7">U</div>
-        <div class="key key-8">I</div>
-        <div class="key key-9">O</div>
-        <div class="key key-10">P</div>
-        <div class="key key-11">A</div>
-        <div class="key key-12">S</div>
-        <div class="key key-13">D</div>
-        <div class="key key-14">F</div>
-        <div class="key key-15">G</div>
-        <div class="key key-16">H</div>
-        <div class="key key-17">J</div>
-        <div class="key key-18">K</div>
-        <div class="key key-19">L</div>
-        <div class="key key-20">M</div>
-        <div class="key key-21">N</div>
-        <div class="sharpKey sharpKey-1">1</div>
-        <div class="sharpKey sharpKey-2">2</div>
-        <div class="sharpKey sharpKey-3">3</div>
-        <div class="sharpKey sharpKey-4">4</div>
-        <div class="sharpKey sharpKey-5">5</div>
-        <div class="sharpKey sharpKey-6">6</div>
-        <div class="sharpKey sharpKey-7">7</div>
-        <div class="sharpKey sharpKey-8">8</div>
-        <div class="sharpKey sharpKey-9">9</div>
-        <div class="sharpKey sharpKey-10">0</div>
-        <div class="sharpKey sharpKey-11">Z</div>
-        <div class="sharpKey sharpKey-12">X</div>
-        <div class="sharpKey sharpKey-13">C</div>
-        <div class="sharpKey sharpKey-14">V</div>
-        <div class="sharpKey sharpKey-15">B</div>
-      </div> 
-      <p>Made with ❤️ by Anil</p>
-    </main>  
+      <div class="content">
+        <header class="top">
+          <h1>Online Piano</h1>
+          <img src="./assets/images/piano-svg.png" alt="" />
+        </header>
 
-    <script src="./script.js"></script>
+        <section class="piano-container" aria-label="Interactive virtual piano">
+          <div class="all-keys" aria-label="Piano keys">
+            <div class="part">
+              <div data-key="q" class="key" role="button" aria-label="Piano key Q">Q</div>
+              <div data-key="w" class="key" role="button" aria-label="Piano key W">W</div>
+              <div data-key="e" class="key" role="button" aria-label="Piano key E">E</div>
+              <div data-key="r" class="key" role="button" aria-label="Piano key R">R</div>
+              <div data-key="t" class="key" role="button" aria-label="Piano key T">T</div>
+              <div data-key="y" class="key" role="button" aria-label="Piano key Y">Y</div>
+              <div data-key="u" class="key" role="button" aria-label="Piano key U">U</div>
+
+              <div data-key="1" class="sharpKey first" role="button" aria-label="Piano key 1">1</div>
+              <div data-key="2" class="sharpKey second" role="button" aria-label="Piano key 2">2</div>
+              <div data-key="3" class="sharpKey third" role="button" aria-label="Piano key 3">3</div>
+              <div data-key="4" class="sharpKey fourth" role="button" aria-label="Piano key 4">4</div>
+              <div data-key="5" class="sharpKey fifth" role="button" aria-label="Piano key 5">5</div>
+            </div>
+
+            <div class="part">
+              <div data-key="i" class="key" role="button" aria-label="Piano key I">I</div>
+              <div data-key="o" class="key" role="button" aria-label="Piano key O">O</div>
+              <div data-key="p" class="key" role="button" aria-label="Piano key P">P</div>
+              <div data-key="a" class="key" role="button" aria-label="Piano key A">A</div>
+              <div data-key="s" class="key" role="button" aria-label="Piano key S">S</div>
+              <div data-key="d" class="key" role="button" aria-label="Piano key D">D</div>
+              <div data-key="f" class="key" role="button" aria-label="Piano key F">F</div>
+
+              <div data-key="6" class="sharpKey first" role="button" aria-label="Piano key 6">6</div>
+              <div data-key="7" class="sharpKey second" role="button" aria-label="Piano key 7">7</div>
+              <div data-key="8" class="sharpKey third" role="button" aria-label="Piano key 8">8</div>
+              <div data-key="9" class="sharpKey fourth" role="button" aria-label="Piano key 9">9</div>
+              <div data-key="0" class="sharpKey fifth" role="button" aria-label="Piano key 0">0</div>
+            </div>
+
+            <div class="part">
+              <div data-key="g" class="key" role="button" aria-label="Piano key G">G</div>
+              <div data-key="h" class="key" role="button" aria-label="Piano key H">H</div>
+              <div data-key="j" class="key" role="button" aria-label="Piano key J">J</div>
+              <div data-key="k" class="key" role="button" aria-label="Piano key K">K</div>
+              <div data-key="l" class="key" role="button" aria-label="Piano key L">L</div>
+              <div data-key="m" class="key" role="button" aria-label="Piano key M">M</div>
+              <div data-key="n" class="key" role="button" aria-label="Piano key N">N</div>
+
+              <div data-key="z" class="sharpKey first" role="button" aria-label="Piano key Z">Z</div>
+              <div data-key="x" class="sharpKey second" role="button" aria-label="Piano key X">X</div>
+              <div data-key="c" class="sharpKey third" role="button" aria-label="Piano key C">C</div>
+              <div data-key="v" class="sharpKey fourth" role="button" aria-label="Piano key V">V</div>
+              <div data-key="b" class="sharpKey fifth" role="button" aria-label="Piano key B">B</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p>
+          Made with love ❤️ by
+          <a href="https://github.com/anilsolanki9" target="_blank" rel="noopener noreferrer">Anil Solanki</a>
+        </p>
+      </footer>
+    </main>
+
+    <noscript>
+      <p>This online piano requires JavaScript to play musical notes.</p>
+    </noscript>
   </body>
 </html>

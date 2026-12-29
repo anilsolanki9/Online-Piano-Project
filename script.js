@@ -1,122 +1,134 @@
-let keys = document.querySelectorAll('.container div');
-let box = document.querySelector('.container');
+const box = document.querySelector(".all-keys");
+const keys = box.querySelectorAll(".part [data-key]");
 
-const pianoAudios = {
-  Q: new Audio('./assets/0.mp3'),
-  W: new Audio('./assets/1.mp3'),
-  E: new Audio('./assets/2.mp3'),
-  R: new Audio('./assets/3.mp3'),
-  T: new Audio('./assets/4.mp3'),
-  Y: new Audio('./assets/5.mp3'),
-  U: new Audio('./assets/6.mp3'),
-  I: new Audio('./assets/7.mp3'),
-  O: new Audio('./assets/8.mp3'),
-  P: new Audio('./assets/9.mp3'),
+//-------------------------------------------------
+// AUDIO ENGINE - To Generate Audios Accoring to Our Need
+const keyOrder = "qwertyuiopasdfghjklmn1234567890zxcvb";
 
-  A: new Audio('./assets/10.mp3'),
-  S: new Audio('./assets/11.mp3'),
-  D: new Audio('./assets/12.mp3'),
-  F: new Audio('./assets/13.mp3'),
-  G: new Audio('./assets/14.mp3'),
-  H: new Audio('./assets/15.mp3'),
-  J: new Audio('./assets/16.mp3'),
-  K: new Audio('./assets/17.mp3'),
-  L: new Audio('./assets/18.mp3'),
-  M: new Audio('./assets/19.mp3'),
-  N: new Audio('./assets/20.mp3'),
+// All Sounds Object,
+const pianoAudios = Object.fromEntries(
+  keyOrder.split("").map((key, index) => {
+    const audio = new Audio(`./assets/sounds/${index}.mp3`);
+    audio.preload = "auto";
 
-  1: new Audio('./assets/21.mp3'),
-  2: new Audio('./assets/22.mp3'),
-  3: new Audio('./assets/23.mp3'),
-  4: new Audio('./assets/24.mp3'),
-  5: new Audio('./assets/25.mp3'),
-  6: new Audio('./assets/26.mp3'),
-  7: new Audio('./assets/27.mp3'),
-  8: new Audio('./assets/28.mp3'),
-  9: new Audio('./assets/29.mp3'),
-  0: new Audio('./assets/30.mp3'),
+    return [key, audio];
+  }),
+);
 
-  Z: new Audio('./assets/31.mp3'),
-  X: new Audio('./assets/32.mp3'),
-  C: new Audio('./assets/33.mp3'),
-  V: new Audio('./assets/34.mp3'),
-  B: new Audio('./assets/35.mp3'),
-};
+function playSound(keyName) {
+  const audio = pianoAudios[keyName];
 
-keys.forEach(function (key) {
-  key.addEventListener('click', function () {
-    const aud = pianoAudios[key.textContent];
-    aud.currentTime = 0;
-    aud.play();
-  });
+  if (!audio) return;
+
+  audio.currentTime = 0;
+  // Ye .play() audio ko play krne ka try krta hai and promise return krta hai, catch() error handle ke liye
+  audio.play().catch(() => {});
+}
+
+//-------------------------------------------------
+// ANIMATION ENGINE
+const animationTimers = new WeakMap(); // WeakMap is a storage to store timer id for every key
+
+// here key = key DOM node
+function animateKey(key) {
+  const animationClass = key.classList.contains("sharpKey") ? "animateSharpKey" : "animateKey";
+
+  // agar pahle ka koi timer hai to use clear kr dega
+  clearTimeout(animationTimers.get(key));
+
+  key.classList.remove(animationClass); // remove animation class
+  void key.offsetWidth; // reset transform
+  key.classList.add(animationClass); // add the animation class again
+
+  // create timer
+  const timer = setTimeout(() => {
+    // after 250 ms, automatically ye timer chal jaega and
+    key.classList.remove(animationClass); // animation class remove ho jaegi and
+    animationTimers.delete(key); // WeakMap me se is key ki timer entry bhi remove ho jaegi.
+  }, 250);
+
+  // current key ko is timer ke sath store krdiya.
+  animationTimers.set(key, timer);
+}
+
+//-------------------------------------------------
+// PIANO ENGINE
+// Map stores all the keys nodes with there key code.
+const keyMap = new Map([...keys].map((key) => [key.dataset.key, key]));
+
+function playKey(key) {
+  if (!key) return;
+
+  const keyName = key.dataset.key;
+
+  if (!pianoAudios[keyName]) return;
+
+  playSound(keyName); // play sound
+  animateKey(key); // animate key
+}
+
+//-------------------------------------------------
+// KEYBOARD CONTROLLER
+function isTyping(target) {
+  return target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable);
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.repeat || isTyping(e.target)) return;
+
+  // get keynode using Map
+  const key = keyMap.get(e.key.toLowerCase());
+
+  if (key) playKey(key);
 });
 
-window.addEventListener('keydown', function (dets) {
-  let key = dets.key;
-  if (typeof dets.key !== 'number') key = dets.key.toUpperCase();
-
-  if (key >= 0 || (key >= 'A' && key <= 'Z')) {
-    const aud = pianoAudios[key];
-    aud.currentTime = 0;
-    aud.play();
-    //for animation in key
-    keys.forEach(function (btn) {
-      if (btn.innerHTML === key) {
-        if (btn.classList.contains('key')) {
-          btn.classList.add('animate');
-          setTimeout(() => {
-            btn.classList.remove('animate');
-          }, 250);
-        } else {
-          btn.classList.add('SharpAnimate');
-          setTimeout(() => {
-            btn.classList.remove('SharpAnimate');
-          }, 250);
-        }
-      }
-    });
-  }
-});
-
-let isClicked = false;
-
-document.addEventListener('mousedown', function () {
-  isClicked = true;
-});
-
-document.addEventListener('mouseup', function () {
-  isClicked = false;
-});
-
+//-------------------------------------------------
+// POINTER CONTROLLER
+// Mouse + Touch + Pen
+let isPressed = false;
 let lastPlayedKey = null;
 
-box.addEventListener('mousemove', function (e) {
-  if (!isClicked) return;
+function playAtPosition(x, y) {
+  const element = document.elementFromPoint(x, y);
+  const key = element?.closest("[data-key]");
 
-  const keyEl = e.target;
-
-  if (!keyEl.classList.contains('key') && !keyEl.classList.contains('sharpKey')) return;
-
-  const keyText = keyEl.textContent;
-
-  if (lastPlayedKey === keyText) return;
-  lastPlayedKey = keyText;
-
-  const aud = pianoAudios[keyText];
-  if (!aud) return;
-
-  aud.currentTime = 0;
-  aud.play();
-
-  if (keyEl.classList.contains('key')) {
-    keyEl.classList.add('animate');
-    setTimeout(() => keyEl.classList.remove('animate'), 150);
-  } else {
-    keyEl.classList.add('SharpAnimate');
-    setTimeout(() => keyEl.classList.remove('SharpAnimate'), 150);
+  // key should be valid, and box should contain that key
+  if (!key || !box.contains(key)) {
+    lastPlayedKey = null;
+    return;
   }
+
+  const keyName = key.dataset.key;
+  if (lastPlayedKey === keyName) return;
+  // otherwise
+  lastPlayedKey = keyName;
+  playKey(key);
+}
+
+box.addEventListener("pointerdown", (e) => {
+  // left mouse click e.button = 0
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+
+  isPressed = true;
+  lastPlayedKey = null;
+
+  playAtPosition(e.clientX, e.clientY);
 });
 
-document.addEventListener('mouseup', () => {
+document.addEventListener("pointermove", (e) => {
+  if (!isPressed) return;
+
+  playAtPosition(e.clientX, e.clientY);
+});
+
+function stopPlaying() {
+  isPressed = false;
   lastPlayedKey = null;
+}
+
+document.addEventListener("pointerup", stopPlaying);
+document.addEventListener("pointercancel", stopPlaying);
+
+document.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
 });
