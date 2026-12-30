@@ -6,28 +6,26 @@ const keys = box.querySelectorAll(".part [data-key]");
 const keyOrder = "qwertyuiopasdfghjklmn1234567890zxcvb";
 
 // All Sounds Object,
-const pianoAudios = Object.fromEntries(
-  keyOrder.split("").map((key, index) => {
-    const audio = new Audio(`./assets/sounds/${index}.mp3`);
-    audio.preload = "auto";
-
-    return [key, audio];
-  }),
-);
+const pianoAudios = {};
+keyOrder.split("").forEach((key, index) => {
+  const audio = new Audio(`./assets/sounds/${index}.mp3`);
+  audio.preload = "auto";
+  pianoAudios[key] = audio;
+});
 
 function playSound(keyName) {
   const audio = pianoAudios[keyName];
-
   if (!audio) return;
-
   audio.currentTime = 0;
   // Ye .play() audio ko play krne ka try krta hai and promise return krta hai, catch() error handle ke liye
-  audio.play().catch(() => {});
+  audio.play().catch((err) => {
+    console.error("Audio playback failed:", err);
+  });
 }
 
 //-------------------------------------------------
 // ANIMATION ENGINE
-const animationTimers = new WeakMap(); // WeakMap is a storage to store timer id for every key
+const animationTimers = new WeakMap(); // WeakMap is a storage to store timer id for every key, key must be an object
 
 // here key = key DOM node
 function animateKey(key) {
